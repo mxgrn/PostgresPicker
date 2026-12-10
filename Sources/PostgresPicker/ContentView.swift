@@ -1,4 +1,4 @@
-import PGSwitchCore
+import PostgresPickerCore
 import SwiftUI
 
 /// Keys are handled in ClusterStore, so they work wherever focus is in the window.

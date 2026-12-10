@@ -1,7 +1,7 @@
-# PGSwitch
+# Postgres Picker
 
 A small macOS window app that lists the servers registered in Postgres.app and starts or stops them from the keyboard.
-Only one server runs at a time: when you start a server, PGSwitch first stops the server that runs.
+Only one server runs at a time: when you start a server, Postgres Picker first stops the server that runs.
 
 - The server list (name, data dir, port, binaries) comes from Postgres.app preferences (`com.postgresapp.Postgres2`).
 - Servers are started with `pg_ctl` and the same options that Postgres.app uses (including its client permission dialog).
@@ -21,7 +21,7 @@ Only one server runs at a time: when you start a server, PGSwitch first stops th
 ## Build
 
 ```sh
-./scripts/build-app.sh            # builds build/PGSwitch.app
+./scripts/build-app.sh            # builds "build/Postgres Picker.app"
 ./scripts/build-app.sh --install  # also copies it to /Applications
 swift test
 ```

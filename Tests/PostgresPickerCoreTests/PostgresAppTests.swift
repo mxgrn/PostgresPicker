@@ -1,4 +1,4 @@
-import PGSwitchCore
+import PostgresPickerCore
 import XCTest
 
 final class PostgresAppTests: XCTestCase {

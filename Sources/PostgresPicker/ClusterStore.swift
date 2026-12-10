@@ -1,5 +1,5 @@
 import AppKit
-import PGSwitchCore
+import PostgresPickerCore
 
 @MainActor
 final class ClusterStore: ObservableObject {

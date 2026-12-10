@@ -2,12 +2,12 @@ import AppKit
 import SwiftUI
 
 @main
-struct PGSwitchApp: App {
+struct PostgresPickerApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @StateObject private var store = ClusterStore()
 
     var body: some Scene {
-        Window("PGSwitch", id: "main") {
+        Window("Postgres Picker", id: "main") {
             ContentView(store: store)
                 .frame(minWidth: 420, minHeight: 220)
         }

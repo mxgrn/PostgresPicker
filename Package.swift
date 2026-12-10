@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "PGSwitch",
+    name: "PostgresPicker",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "PGSwitchCore"),
-        .executableTarget(name: "PGSwitch", dependencies: ["PGSwitchCore"]),
-        .testTarget(name: "PGSwitchCoreTests", dependencies: ["PGSwitchCore"]),
+        .target(name: "PostgresPickerCore"),
+        .executableTarget(name: "PostgresPicker", dependencies: ["PostgresPickerCore"]),
+        .testTarget(name: "PostgresPickerCoreTests", dependencies: ["PostgresPickerCore"]),
     ]
 )

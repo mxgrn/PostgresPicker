@@ -1,21 +1,22 @@
 #!/bin/sh
-# Builds build/PGSwitch.app. Pass --install to copy it to /Applications.
+# Builds build/Postgres Picker.app. Pass --install to copy it to /Applications.
 set -eu
 cd "$(dirname "$0")/.."
 
 swift build -c release
-app=build/PGSwitch.app
+app="build/Postgres Picker.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS"
-cp "$(swift build -c release --show-bin-path)/PGSwitch" "$app/Contents/MacOS/PGSwitch"
+cp "$(swift build -c release --show-bin-path)/PostgresPicker" "$app/Contents/MacOS/PostgresPicker"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>PGSwitch</string>
-    <key>CFBundleIdentifier</key><string>local.pgswitch</string>
-    <key>CFBundleExecutable</key><string>PGSwitch</string>
+    <key>CFBundleName</key><string>Postgres Picker</string>
+    <key>CFBundleDisplayName</key><string>Postgres Picker</string>
+    <key>CFBundleIdentifier</key><string>local.postgrespicker</string>
+    <key>CFBundleExecutable</key><string>PostgresPicker</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
@@ -27,7 +28,7 @@ codesign --force --sign - "$app"
 echo "Built $app"
 
 if [ "${1:-}" = "--install" ]; then
-    rm -rf /Applications/PGSwitch.app
+    rm -rf "/Applications/Postgres Picker.app"
     cp -R "$app" /Applications/
-    echo "Installed /Applications/PGSwitch.app"
+    echo "Installed /Applications/Postgres Picker.app"
 fi
